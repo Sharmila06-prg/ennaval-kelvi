@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unnaval kelvi </title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;700&display=swap');
+
+    body {
+      margin: 0;
+      font-family: 'Playfair Display', serif;
+      background: linear-gradient(135deg, #2e004f, #5a0062);
+      color: #f3e5f5;
+      text-align: center;
+      overflow: hidden;
+      min-height: 100vh;
+      position: relative;
+    }
+    h1, h2 {
+      font-family: 'Great Vibes', cursive;
+      margin: 20px 0;
+      text-shadow: 0 0 10px rgba(255, 223, 0, 0.7);
+    }
+    h1 { font-size: 3em; }
+    h2 { font-size: 2em; margin-top: 30px; }
+
+    .card {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(8px);
+      border: 2px solid #ffd700;
+      border-radius: 15px;
+      padding: 30px;
+      margin: 20px auto;
+      max-width: 500px;
+      animation: fadeInUp 1s ease-in-out;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    input {
+      width: 80%;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      font-size: 1.1em;
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 12px 25px;
+      font-size: 1.2em;
+      color: #2e004f;
+      background: #ffd700;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: background 0.3s;
+      font-family: 'Playfair Display', serif;
+    }
+    button:hover {
+      background: #e6c200;
+    }
+
+    .heart {
+      position: absolute;
+      color: rgba(255,215,0,0.7);
+      font-size: 24px;
+      animation: floatUp 6s linear infinite;
+      user-select: none;
+    }
+    @keyframes floatUp {
+      from { transform: translateY(100vh) scale(1); opacity: 1; }
+      to { transform: translateY(-100px) scale(1.5); opacity: 0; }
+    }
+
+    #results {
+      display: none;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Unnaval kelvigal</h1>
+  <div id="quiz" class="card">
+    <p id="question">Press “Next” when you're ready...</p>
+    <input type="text" id="answerInput" placeholder="Your heartfelt answer...">
+    <br>
+    <button id="nextBtn">Next</button>
+  </div>
+
+  <div id="results" class="card">
+    <h2>All Your Beautiful Answers</h2>
+    <div id="allAnswers"></div>
+  </div>
+
+  <audio id="bgMusic" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" loop></audio>
+
+  <script>
+    const questions = [
+      "When did our love first bloom?",
+      "what you do naa unna vidu pora situation vandha?",
+      "last varaikkum erupiya enkuda?",
+      "enkitta ena rmba pudikum?",
+      "ennakaga oru song?",
+      "Describe our bond in one word."
+    ];
+    const answers = [];
+    let idx = 0;
+
+    const qEl = document.getElementById('question');
+    const inputEl = document.getElementById('answerInput');
+    const resultsEl = document.getElementById('results');
+    const allAnswersEl = document.getElementById('allAnswers');
+    const nextBtn = document.getElementById('nextBtn');
+    const music = document.getElementById('bgMusic');
+
+    function floatHearts(count = 6) {
+      for (let i = 0; i < count; i++) {
+        const h = document.createElement('div');
+        h.textContent = '❤️';
+        h.className = 'heart';
+        h.style.left = Math.random() * 100 + 'vw';
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), 6000);
+      }
+    }
+
+    nextBtn.onclick = () => {
+      answers.push(inputEl.value.trim() || "[No answer]");
+      inputEl.value = '';
+      idx++;
+      if (idx < questions.length) {
+        qEl.textContent = questions[idx];
+        floatHearts();
+      } else {
+        displayResults();
+      }
+    };
+
+    function displayResults() {
+      music.pause();
+      document.getElementById('quiz').style.display = 'none';
+      qEl.textContent = "Our love reigns eternal";
+      answers.forEach((ans, i) => {
+        const p = document.createElement('p');
+        p.innerHTML = `<strong>${questions[i]}</strong><br>❤️ ${ans}`;
+        allAnswersEl.appendChild(p);
+      });
+      resultsEl.style.display = 'block';
+    }
+
+    music.play();
+    qEl.textContent = questions[0];
+    floatHearts();
+  </script>
+</body>
+</html>
